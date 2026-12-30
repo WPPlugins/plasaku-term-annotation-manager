@@ -1,0 +1,24 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "plg-cam/glossary",
+	"title": "Glossary",
+	"category": "widgets",
+	"icon": "book-alt",
+	"description": "Displays a list of the registered shared terms (glossary).",
+	"keywords": [ "glossary", "term", "annotation" ],
+	"textdomain": "plasaku-term-annotation-manager",
+	"supports": {
+		"html": false,
+		"align": [ "wide", "full" ],
+		"anchor": true
+	},
+	"attributes": {
+		"category": { "type": "string", "default": "" },
+		"sort": { "type": "string", "default": "kana" },
+		"format": { "type": "string", "default": "short" },
+		"columns": { "type": "number", "default": 1 },
+		"status": { "type": "string", "default": "all" },
+		"heading_level": { "type": "number", "default": 2 }
+	}
+}

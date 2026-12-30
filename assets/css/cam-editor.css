@@ -1,0 +1,78 @@
+/**
+ * Plasaku Term Annotation Manager - editor canvas styles
+ *
+ * ブロックエディタの本文（iframe 内）で注釈 mark に見た目を付け、
+ * 注釈付きテキストを編集中に一目で判別できるようにする。
+ * 保存形は <span class="cam-anno" data-cam-format="...">（修飾子クラスは
+ * フロント描画時に Content_Filter が付与するため、ここでは付かない）。
+ * フロント表示用の cam-front.css とは別系統。
+ *
+ * 各マークの左上に形式バッジ（tooltip / 注 / 脚）を ::before で出し、
+ * 色と合わせて形式を判別できるようにする（背景色 + 白字・極小、可読性より識別優先）。
+ */
+
+.cam-anno {
+	--cam-anno-accent: #6366f1;
+	position: relative;
+	cursor: help;
+	padding: 0 1px;
+	border-bottom: 1px dashed var(--cam-anno-accent);
+	border-radius: 2px;
+	background: rgba(99, 102, 241, 0.08);
+	/* 行をまたいでも背景・下線が途切れないように */
+	box-decoration-break: clone;
+	-webkit-box-decoration-break: clone;
+}
+
+/* --- 表示形式ごとの差し色（編集中の判別用） --- */
+
+.cam-anno[data-cam-format="tooltip"] {
+	border-bottom-style: dotted;
+}
+
+.cam-anno[data-cam-format="annotation"] {
+	--cam-anno-accent: #f59e0b;
+	border-bottom-style: solid;
+	background: rgba(245, 158, 11, 0.12);
+}
+
+.cam-anno[data-cam-format="footnote"] {
+	--cam-anno-accent: #0ea5e9;
+	border-bottom-style: solid;
+	background: rgba(14, 165, 233, 0.1);
+}
+
+/* 詳細 URL 付きはアクセントを少し強調 */
+.cam-anno[data-cam-url] {
+	border-bottom-width: 2px;
+}
+
+/* --- 各マーク左上の形式バッジ --- */
+
+.cam-anno[data-cam-format]::before,
+.cam-anno[data-cam-term]::before {
+	content: "";
+	position: absolute;
+	left: 0;
+	top: 0;
+	transform: translateY(-85%);
+	z-index: 1;
+	padding: 0 2px;
+	font-size: 8px;
+	line-height: 1.3;
+	font-weight: 700;
+	font-style: normal;
+	letter-spacing: 0;
+	white-space: nowrap;
+	color: #fff;
+	background: var(--cam-anno-accent);
+	border-radius: 2px;
+	pointer-events: none;
+	user-select: none;
+	-webkit-user-select: none;
+}
+
+/* 形式バッジの文字は **CSS では持たない**。`content:` は翻訳できないため、
+   ロケールごとに出し分けられる cam-editor.js 側から注入する
+   （BADGE / buildCss。ID 別の動的ルールと同じ 1 枚のスタイルシートに入る）。
+   ここでは JS がまだ注入していない一瞬に空バッジが崩れないよう箱だけ用意する。 */
